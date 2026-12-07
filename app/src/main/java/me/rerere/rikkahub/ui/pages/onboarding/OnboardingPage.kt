@@ -149,7 +149,7 @@ fun OnboardingPage(
                     OnboardingState.Step.PROVIDER -> ProviderStep(
                         vm = vm,
                         onBack = { session.step = OnboardingState.Step.WELCOME },
-                        onDone = { session.step = OnboardingState.Step.EXTRAS },
+                        onDone = { finish() },
                     )
 
                     OnboardingState.Step.EXTRAS -> ExtrasStep(

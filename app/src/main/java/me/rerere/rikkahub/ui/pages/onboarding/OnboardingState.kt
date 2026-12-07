@@ -54,7 +54,7 @@ object OnboardingState {
      * 存一半的状态反而会让人回来时看到莫名其妙的中间页。
      */
     class Session {
-        var step by mutableStateOf(Step.WELCOME)
+        var step by mutableStateOf(Step.PROVIDER)
         var persona by mutableStateOf<Persona?>(null)
     }
 

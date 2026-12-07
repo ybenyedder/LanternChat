@@ -468,57 +468,17 @@ fun ChatDrawerContent(
                     },
                 )
 
-                Box {
-                    DrawerAction(
-                        icon = {
-                            Icon(HugeIcons.Sparkles, "Menu")
-                        },
-                        label = {
-                            Text(stringResource(R.string.menu))
-                        },
-                        onClick = {
-                            showMenuPopup = true
-                        },
-                    )
-                    DropdownMenu(
-                        expanded = showMenuPopup,
-                        onDismissRequest = { showMenuPopup = false }
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.chat_page_menu_ai_translator)) },
-                            leadingIcon = { Icon(HugeIcons.LanguageCircle, null) },
-                            onClick = {
-                                showMenuPopup = false
-                                navController.navigate(Screen.Translator)
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.chat_page_menu_prompt_viewer)) },
-                            leadingIcon = { Icon(HugeIcons.Code, null) },
-                            onClick = {
-                                showMenuPopup = false
-                                val html = PromptDebugCache.get(current.id)
-                                if (html == null) {
-                                    toaster.show(
-                                        context.getString(R.string.chat_page_menu_prompt_viewer_empty),
-                                        type = ToastType.Warning,
-                                    )
-                                } else {
-                                    val contentId = WebViewContentCache.store(context.cacheDir, html)
-                                    navController.navigate(Screen.WebView(contentId = contentId))
-                                }
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.favorite_page_title)) },
-                            leadingIcon = { Icon(HugeIcons.InLove, null) },
-                            onClick = {
-                                showMenuPopup = false
-                                navController.navigate(Screen.Favorite)
-                            }
-                        )
-                    }
-                }
+                DrawerAction(
+                    icon = {
+                        Icon(HugeIcons.InLove, stringResource(R.string.favorite_page_title))
+                    },
+                    label = {
+                        Text(stringResource(R.string.favorite_page_title))
+                    },
+                    onClick = {
+                        navController.navigate(Screen.Favorite)
+                    },
+                )
 
                 Spacer(Modifier.weight(1f))
 
