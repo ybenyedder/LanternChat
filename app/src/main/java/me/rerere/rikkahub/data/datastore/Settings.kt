@@ -219,7 +219,7 @@ data class HuaDengSettings(
     val enableAntiEmptyResponse: Boolean = false,
     // 上下文瞬态内容裁剪：超过两轮之前的网页搜索结果/图片/音视频不随请求发送（AI 
     // read_history_message 按消息 ID 取回）
-    val enableTransientContentPrune: Boolean = true,
+    val enableTransientContentPrune: Boolean = false,
     // 清爽简洁模式：隐藏情侣空间/生活空间等娱乐功能入口，并不再注册对应 AI 工具
     val enableCleanMode: Boolean = true,
     // 工具结果截断：关闭后工具输出不再截断（默认截断超过 32KB 的输出）

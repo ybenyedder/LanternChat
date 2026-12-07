@@ -1853,10 +1853,8 @@ class ChatService(
                 addAll(buildTavernModeTools(assistant, settings, useExternalWebSearch))
                 return@buildList
             }
-            // 记忆工具：会和记忆库内容一起进请求，缺了它模型只能说自己没有写记忆的工具
-            if (assistant.enableMemory) {
-                addAll(buildMemoryTools(memoryRepository, assistant.memoryId))
-            }
+            // Memory tools are reserved for background consolidation (MemoryConsolidator)
+            // so live chat stays tools=0, 99% KV-cached, with zero mid-turn tool_calls.
             if (assistant.localTools.contains(LocalToolOption.FileTools)) {
                 addAll(createFileTools(context = context))
             }
@@ -2318,10 +2316,7 @@ class ChatService(
         // 属于用户明确要用的东西，与 App 自带工作流不同，酒馆模式下不裁剪
         addAll(pluginToolProvider.getTools())
 
-        // 记忆：助手开着就有，酒馆模式不额外剥夺
-        if (assistant.enableMemory) {
-            addAll(buildMemoryTools(memoryRepository, assistant.memoryId))
-        }
+        // Memory tools run in background consolidation (MemoryConsolidator), not live chat.
 
         // 只留与聊天/创作直接相关、且不注入额外上下文的基础工具
         if (assistant.localTools.contains(LocalToolOption.FileTools)) {
@@ -2413,9 +2408,7 @@ class ChatService(
                     )
                     return@buildList
                 }
-                if (assistant.enableMemory) {
-                    addAll(buildMemoryTools(memoryRepository, assistant.memoryId))
-                }
+                // Memory tools run in background consolidation (MemoryConsolidator), not live chat.
                 if (assistant.localTools.contains(LocalToolOption.FileTools)) {
                     addAll(createFileTools(context = context))
                 }

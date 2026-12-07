@@ -295,7 +295,7 @@ private fun Settings.consolidationModel(
     conversation: Conversation?,
     assistant: Assistant,
 ): Pair<Model, ReasoningLevel>? {
-    fun toolModel(id: Uuid?) = id?.let { findModelById(it) }?.takeIf { ModelAbility.TOOL in it.abilities }
+    fun toolModel(id: Uuid?) = id?.let { findModelById(it) }
     val (model, reasoningLevel) = toolModel(memoryModelId)?.let { it to memoryModelReasoningLevel }
         ?: toolModel(fastModelId)?.let { it to fastModelReasoningLevel }
         ?: (conversation?.let { getChatModelOf(it) } ?: findModelById(assistant.chatModelId ?: chatModelId))
