@@ -395,12 +395,8 @@ enum class ConversationSortOrder {
 data class DisplaySetting(
     val userAvatar: Avatar = Avatar.Dummy,
     val userNickname: String = "",
-    val showUserAvatar: Boolean = true,
-    // 助手气泡默认开启。
-    //
-    // 关掉时助手消息是平铺的，和用户消息在视觉上区分度低；开着更像
-    // 常见的聊天软件，一眼能看出哪句是谁说的。对多数人是更好的默认。
-    val showAssistantBubble: Boolean = true,
+    val showUserAvatar: Boolean = false,
+    val showAssistantBubble: Boolean = false,
     // 气泡不透明度 90%：全不透明时大段文字贴在一起有点闷，
     // 稍微透一点背景能在视觉上分层，同时完全不影响可读性。
     val bubbleOpacity: Float = 0.9f,
@@ -409,11 +405,11 @@ data class DisplaySetting(
     // 全局用角色卡头像/名字替代模型图标与模型名；关 = 跟随助手自身的开关
     val useAssistantAvatar: Boolean = false,
     val showDateTimeInMessage: Boolean = false,
-    val showTokenUsage: Boolean = true,
+    val showTokenUsage: Boolean = false,
     val showThinkingContent: Boolean = true,
     val autoCloseThinking: Boolean = true,
     val updateCheckDisabledUntilEpochMillis: Long = 0L,
-    val showMessageJumper: Boolean = true,
+    val showMessageJumper: Boolean = false,
     val messageJumperOnLeft: Boolean = false,
     val fontSizeRatio: Float = 1.0f,
     val enableMessageGenerationHapticEffect: Boolean = false,
@@ -451,7 +447,7 @@ data class DisplaySetting(
     val enableVolumeKeyScroll: Boolean = false,
     val volumeKeyScrollRatio: Float = 1.0f,
     val conversationSortOrder: ConversationSortOrder = ConversationSortOrder.UPDATE_TIME,
-    val enableTextColor: Boolean = true,
+    val enableTextColor: Boolean = false,
     val quoteColor: String = "",  // empty = theme-follow, otherwise hex like "#E18A24"
     val italicsColor: String = "",  // empty = default (#919191), otherwise hex
     val bracketColor: String = "",  // empty = theme-follow, otherwise hex like "#7EAFC4"
@@ -493,7 +489,7 @@ data class DisplaySetting(
     val bubbleShadowColor: Long? = null,
     val bubbleShadowWidth: Float = 0f,
     // 聊天界面按钮隐藏开关（true = 隐藏，默认全部显示）
-    val hideTopBarListButton: Boolean = false,
+    val hideTopBarListButton: Boolean = true,
     val hideTopBarNewChatButton: Boolean = false,
     val hideModelPicker: Boolean = false,
     val hideSearchPicker: Boolean = false,
