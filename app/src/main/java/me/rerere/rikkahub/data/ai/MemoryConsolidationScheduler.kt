@@ -116,7 +116,7 @@ class MemoryConsolidationScheduler(
     private val keepAlive: MemoryDreamKeepAlive = MemoryDreamKeepAlive { AutoCloseable {} },
     // 应用是否有界面在前台
     private val isAppVisible: () -> Boolean = { true },
-    private val idleDelay: Duration = 2.minutes,
+    private val idleDelay: Duration = 10.minutes,
     private val maxPendingTurns: Int = 6,
 ) {
     private val lock = Any()
@@ -162,17 +162,14 @@ class MemoryConsolidationScheduler(
         worker.markConsolidated(fork)
     }
 
-    /** 应用被切到后台：之后空闲计时不一定还能走完，有待整理的就现在开始 */
+    /** Keep the 10-minute idle timer instead of dreaming immediately when leaving/backgrounding. */
     fun onAppHidden() {
-        synchronized(lock) { pending.filterValues { it.hasAutomatic() }.keys.toList() }.forEach(::launchRun)
+        // Wait for idleDelay (10 min); resumePending() catches anything left over on next launch.
     }
 
-    /** 用户离开了对话，不会马上再有新消息，不用等到空闲 */
+    /** Keep the 10-minute idle timer instead of dreaming immediately when leaving the chat. */
     fun onConversationLeft(conversationId: Uuid) {
-        val memoryId = synchronized(lock) {
-            pending.entries.firstOrNull { it.value[conversationId]?.automatic == true }?.key
-        } ?: return
-        launchRun(memoryId)
+        // Intentional no-op so leaving a chat waits for the 10-minute idleDelay.
     }
 
     /** 应用启动时补上进程被杀前没来得及整理的对话 */

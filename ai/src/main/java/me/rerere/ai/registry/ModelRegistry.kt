@@ -355,6 +355,12 @@ object ModelRegistry {
         toolReasoningAbility()
     }
 
+    private val QWEN_4 = defineModel {
+        tokens("qwen", "4")
+        visionInput()
+        toolReasoningAbility()
+    }
+
     private val QWEN_3_VL = defineModel {
         tokens("qwen", "3", "vl")
         visionInput()

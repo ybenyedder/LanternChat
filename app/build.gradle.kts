@@ -53,8 +53,8 @@ android {
         minSdk = 26
         targetSdk = 37
         // 版本号在本地线（238）上递增，保证覆盖安装
-        versionCode = 256
-        versionName = "3.3.4"
+        versionCode = 257
+        versionName = "3.3.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
